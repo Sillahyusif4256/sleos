@@ -1,0 +1,34 @@
+#include "sleos_gui.h"
+#include <sys/sysinfo.h>
+#include <sys/utsname.h>
+#include <time.h>
+#include <stdio.h>
+
+void show_system_info(void) {
+    int rows = getmaxy(stdscr), cols = getmaxx(stdscr);
+    int pw = 54, ph = 12;
+    Panel *p = panel_create((rows - ph) / 2, (cols - pw) / 2, ph, pw, "System Information");
+
+    wattron(p->win, COLOR_PAIR(COL_PRIMARY));
+    mvwhline(p->win, 2, 1, ACS_HLINE, pw - 2);
+    wattroff(p->win, COLOR_PAIR(COL_PRIMARY));
+
+    struct utsname uts; uname(&uts);
+    struct sysinfo si; sysinfo(&si);
+    long total_mb = si.totalram / 1024 / 1024;
+    long used_mb = (si.totalram - si.freeram) / 1024 / 1024;
+
+    // Print labels
+    wattron(p->win, COLOR_PAIR(COL_INFO));
+    mvwprintw(p->win, 3, 3, "OS Name           : %s", uts.sysname);
+    mvwprintw(p->win, 4, 3, "Memory Usage      : %ldMB / %ldMB", used_mb, total_mb);
+    wattroff(p->win, COLOR_PAIR(COL_INFO));
+
+    wattron(p->win, COLOR_PAIR(COL_DIM));
+    mvwprintw(p->win, ph - 2, 3, "Press any key to close...");
+    wattroff(p->win, COLOR_PAIR(COL_DIM));
+
+    wrefresh(p->win);
+    wgetch(p->win);
+    panel_destroy(p);
+}

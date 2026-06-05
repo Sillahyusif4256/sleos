@@ -1,0 +1,10 @@
+# Compiled binaries
+sleos_gui
+*.o
+*.bin
+*.iso
+
+# OS/editor junk
+.DS_Store
+*~
+*.swp
