@@ -6,7 +6,7 @@
 
 ---
 
-## 📋 Project Overview
+##  Project Overview
 
 SLeOS is a custom operating system kernel built in C and x86 Assembly, emulated via QEMU.
 It demonstrates core OS components and addresses local computing challenges in Sierra Leone
@@ -14,7 +14,7 @@ such as low-resource computing, education access, and digital inclusion.
 
 ---
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```
 sleos/
@@ -45,7 +45,7 @@ sleos/
 
 ---
 
-## ⚙️ Prerequisites
+##  Prerequisites
 
 ### On Ubuntu/Debian:
 ```bash
@@ -77,7 +77,7 @@ brew install i686-elf-gcc  # or build cross-compiler
 
 ---
 
-## 🔨 Build
+##  Build
 
 ```bash
 cd sleos
@@ -95,7 +95,7 @@ This produces:
 
 ---
 
-## 🚀 Run (QEMU)
+##  Run (QEMU)
 
 ### Method 1: Direct kernel boot (easiest — no bootloader setup needed)
 ```bash
@@ -124,7 +124,7 @@ make debug
 
 ---
 
-## 🖥️ Shell Commands
+## Shell Commands
 
 Once SLeOS boots, you'll see the interactive shell:
 
@@ -151,7 +151,7 @@ sleos@limkokwing:~$
 
 ---
 
-## 🧠 OS Components
+##  OS Components
 
 ### 1. Bootloader (`boot/boot.asm`)
 - GRUB Multiboot 1 compliant
@@ -192,7 +192,7 @@ sleos@limkokwing:~$
 
 ---
 
-## 🌍 SDG Relevance
+##  SDG Relevance
 
 - **SDG 4 (Quality Education)**: Demonstrates OS fundamentals for students
 - **SDG 9 (Industry & Innovation)**: Local tech innovation in Sierra Leone
@@ -201,17 +201,17 @@ sleos@limkokwing:~$
 
 ---
 
-## 📄 License
+##  License
 
 MIT License — Open Source
 
 ---
 
-## 👥 Team
+##  Team
 
 Limkokwing University of Creative Technology  
 Faculty of Information and Communication Technology  
-COMP 323 — Operating Systems | March–July 2026
+
 =======
 # sleos
 🇸🇱 Sierra Leone OS (SLeOS) v1.0 — A custom operating system built by Limkokwing University students to address local computing challenges.
